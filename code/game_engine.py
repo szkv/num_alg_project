@@ -1,7 +1,7 @@
 
 import numpy as np
 import matplotlib.pyplot as plt
-
+import json 
 
 def compare(guess, fix):
     n = len(fix)
@@ -27,13 +27,18 @@ def compare(guess, fix):
         result = result * 3 + m
     return result
 # ezt ne futtasd le, mert csak arra használtam, hogy meg legyen a mátrix, de a szólistát nem másoltam vissza ide, mert hosszú.
-bigmatrix = np.zeros((len(allword), len(allword))) # compares m to n, m is the guess
-for m in range (len(allword)):
-  for n in range (len(allword)):
-    bigmatrix[m][n] = compare(allword[m], allword[n])
+with open("data/hungarian-word-letter-list.json", "r", encoding="utf-8") as f:
+    guesses = json.load(f)
 
-np.save("bigmatrix.npy", bigmatrix)
+with open("data/hungarian-puzzles.json", "r", encoding="utf-8") as f:
+    puzzles = json.load(f)
 
+bigmatrix = np.zeros((len(guesses), len(puzzles)), dtype=np.uint8)  
+for m in range(len(guesses)):
+    for n in range(len(puzzles)):
+        bigmatrix[m, n] = compare(guesses[m], puzzles[n])
+
+np.save("data/bigmatrix.npy", bigmatrix)
 
 
 
