@@ -1,8 +1,10 @@
 import numpy as np
+import math
+from numba import njit
 from helpers import load_bigmatrix, filter_possible_answers
 
 bigmatrix = load_bigmatrix()
-
+'''
 def choose_best(bigmatrix, possibel_answers):
     best_guess = -1
     best_entropy = -1.0
@@ -24,6 +26,33 @@ def choose_best(bigmatrix, possibel_answers):
             best_guess = g_i
     
     return (best_entropy, best_guess)
+'''
+
+@njit
+def choose_best(bigmatrix, possible_answers):
+    n_guesses = bigmatrix.shape[0]
+    n_answers = len(possible_answers)
+    best_guess = -1
+    best_entropy = -1.0
+    counts = np.zeros(243, dtype=np.int32)
+
+    for g_i in range(n_guesses):
+        counts[:] = 0
+        for j in range(n_answers):
+            counts[bigmatrix[g_i, possible_answers[j]]] += 1
+
+        entropy = 0.0
+        for k in range(243):
+            c = counts[k]
+            if c > 0:
+                p = c / n_answers
+                entropy -= p * math.log2(p)
+
+        if entropy > best_entropy:
+            best_entropy = entropy
+            best_guess = g_i
+
+    return best_entropy, best_guess
 
 def shannon_bot(bigmatrix, starting, mystery, ):
      pos_answers = np.arange(bigmatrix.shape[1])

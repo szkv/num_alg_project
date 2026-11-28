@@ -1,7 +1,7 @@
 import numpy as np
 from pathlib import Path
 
-
+'''
     # A kérdés szó sorából kivesszük a jelenlegi lehetséges válaszok oszlopait,
     # azzal hogy megnézzük, hol egyezik a minta
 def filter_possible_answers(bigmatrix, guess_idx, pattern, possible_answers):
@@ -18,7 +18,7 @@ def filter_possible_answers(bigmatrix, guess_idx, pattern, possible_answers):
     mask = bigmatrix[guess_idx, possible_answers] == pattern
     
     return possible_answers[mask]
-'''
+
 
 
 def load_bigmatrix():
