@@ -4,7 +4,7 @@ from collections import Counter
 import json
 
 # 1. Mentett adatok visszatöltése
-data = np.load("top100_shannon_results.npz")
+data = np.load("last10_shannon_results.npz")
 entropies = data["entropies"]
 indices = data["indices"]
 avgs = data["avgs"]
@@ -21,7 +21,7 @@ print(f"Különbség a legjobb és a 100. között: {avgs.max() - avgs.min():.3f
 
 # 3. Top 10 kiírása tényleges átlagos lépésszám szerint rendezve
 order = np.argsort(avgs)
-print("\nTop 10 kezdőszó tényleges átlagos lépésszám szerint:")
+print("\nlast 10 kezdőszó tényleges átlagos lépésszám szerint:")
 for rank, i in enumerate(order[:10], start=1):
     print(f"{rank:2d}. index={indices[i]:4d} | átlag={avgs[i]:.3f} | 1. kör entrópia={entropies[i]:.3f} bit szó =", guesses[indices[i]] )
 
